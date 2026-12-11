@@ -171,6 +171,7 @@ of strings will do; `roles` is an alias of `entitlements`.
 `/ouroboros/admin`, linked from the dashboard:
 
 - every username with the account owning it, every node with its owner
+- add a node for any headscale user in `user_map`, from the link `tailscale up` printed
 - rename, log out, delete or approve routes on any node, whoever owns it
 - release any username, freeing it for the next account that logs in as it
 

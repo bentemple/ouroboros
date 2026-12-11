@@ -80,6 +80,22 @@ Logged in as @Model.DisplayName (admin)
 	</tbody>
 </table>
 
+<h2>Add a node for a user</h2>
+
+<p>Paste the link <code>tailscale up</code> printed on their device, or just the key from the end of it:</p>
+
+<form asp-action="RegisterNode" method="post">
+	<input type="text" name="mKey" size="44"
+	       placeholder="https://@Config.C.hs_login_url/register/hskey-authreq-..." />
+	<select name="user" aria-label="Owner">
+		@foreach (var hsUser in Model.HeadscaleUsers)
+		{
+			<option value="@hsUser">@hsUser</option>
+		}
+	</select>
+	<button type="submit">Add this node</button>
+</form>
+
 <h2>All Nodes</h2>
 
 <table>

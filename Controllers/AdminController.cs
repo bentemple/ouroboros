@@ -37,7 +37,23 @@ public class AdminController : Controller
 			new AdminModel(
 				AuthedUser.DisplayNameOf(User),
 				users.Concat(orphans),
+				Config.C.user_map.Values.Distinct().Order(),
 				nodes.OrderBy(n => n.User?.Name).ThenBy(n => n.Id)));
+	}
+
+	[HttpPost]
+	public async Task<IActionResult> RegisterNode(string? mKey, string? user)
+	{
+		if (AuthKey.Parse(mKey) is not { } key)
+			return BadRequest("not a valid registration key.");
+
+		// only user_map's headscale users, so a posted value never reaches the CLI as a flag
+		if (user == null || !Config.C.user_map.ContainsValue(user))
+			return BadRequest("not a configured headscale user.");
+
+		await Headscale.NodeRegister(user, key);
+
+		return Redirect("/ouroboros/admin");
 	}
 
 	[HttpPost]

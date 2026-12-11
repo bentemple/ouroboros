@@ -14,6 +14,7 @@ public record AdminUserRow(string Username, string HeadscaleName, string? Subjec
 public record AdminModel(
 	string                               DisplayName,
 	IEnumerable<AdminUserRow>            Users,
+	IEnumerable<string>                  HeadscaleUsers,
 	IEnumerable<Headscale.HeadscaleNode> Nodes);
 
 public record DashboardModel(
